@@ -787,6 +787,96 @@
     <div class="project-card reveal">
       <div class="project-top">
         <div>
+          <h3>Scope 3 NAICS Classifier</h3>
+          <div class="project-sub">Generative AI — New York University</div>
+        </div>
+        <div class="project-year mono">Aug – Dec 2026</div>
+      </div>
+      <p>Estimating Scope 3 (supply-chain) emissions from raw procurement text: classify each purchase record into a
+      NAICS-6 industry code, convert spend to emissions with EPA supply-chain factors, and abstain with calibrated
+      confidence so uncertain items go to human review instead of silently skewing the total.</p>
+      <div class="pipeline">
+        <span class="stage">Purchase text</span><span class="arrow">→</span>
+        <span class="stage">NAICS retrieval</span><span class="arrow">→</span>
+        <span class="stage">Supervised + LLM classifiers</span><span class="arrow">→</span>
+        <span class="stage">Confidence model</span><span class="arrow">→</span>
+        <span class="stage">Accept / abstain</span><span class="arrow">→</span>
+        <span class="stage">EPA emissions</span>
+      </div>
+      <ul>
+        <li>Built a NAICS retrieval corpus of 22,397 chunks across 1,012 codes and compared BM25, dense (e5), and hybrid RRF retrievers, plus an LLM query-rewriting step that proved harmful (−0.094 acc@6, p&lt;0.001) and was dropped.</li>
+        <li>Benchmarked supervised baselines against a staged RAG LLM pipeline (zero-shot → candidates → few-shot → full context) on 299 held-out USAspending federal contracts; a word+char n-gram SVC with spend features reached 0.776 acc@6, beating both the TF-IDF baseline (p=0.011) and the LLM pipeline.</li>
+        <li>Combined self-consistency, margin, and verbal confidence signals into an abstention model with 0.894 AUROC — 92.3% accuracy at 70% coverage — and a cost-weighted review queue where reviewing 10% of items removes 99.8% of emissions error.</li>
+        <li>Quantified the domain gap on messy Oklahoma purchase-card data (78% → 6% accuracy) and closed much of it by adding merchant category codes and 100 augmented messy examples (0.390 acc@6, a 7× lift), with every comparison tested by 5,000-resample paired bootstrap.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">Claude API</span><span class="tag">scikit-learn</span><span class="tag">Calibration &amp; Abstention</span><span class="tag">Sustainability</span><span class="tag">Team Project</span>
+      </div>
+      <div class="project-links">
+        <a class="btn btn-ghost" href="https://github.com/rishikkolli/scope3-naics-classifier" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/rishikkolli/scope3-naics-classifier/blob/main/docs/final_report.pdf" target="_blank" rel="noopener">Final Report (PDF) ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="margin-top:24px;">
+      <div class="project-top">
+        <div>
+          <h3>AI Packet Analysis Pipeline</h3>
+          <div class="project-sub">AI in Cybersecurity — New York University</div>
+        </div>
+        <div class="project-year mono">Aug – Dec 2026</div>
+      </div>
+      <p>An end-to-end network intrusion detection pipeline that screens packets against security policy, flags
+      attacks with machine learning, classifies the attack type, and produces a threat-intelligence report of
+      indicators of compromise.</p>
+      <div class="pipeline">
+        <span class="stage">Policy rules</span><span class="arrow">→</span>
+        <span class="stage">Binary attack detector</span><span class="arrow">→</span>
+        <span class="stage">Multi-class attack typing</span><span class="arrow">→</span>
+        <span class="stage">STIX IOC report</span>
+      </div>
+      <ul>
+        <li>Designed a fused detection pipeline: a rule-based policy checker denies packets up front, then a binary classifier and a multi-class model label the rest, with denied traffic skipped to save compute.</li>
+        <li>Engineered flow-level features in a reusable scikit-learn transformer and iterated from HistGradientBoosting to an XGBoost multi-class model, tuning the attack-decision threshold for the detection/false-alarm trade-off.</li>
+        <li>Scaled training from the 30K-row course set to about 430K additional rows of the full UNSW-NB15 dataset, lifting attack-category accuracy to roughly 0.85–0.89 while keeping shipped models to about 6 MB.</li>
+        <li>Generated indicator-of-compromise reports in a simplified STIX format so detections are actionable for downstream threat-intelligence tooling.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">scikit-learn</span><span class="tag">Intrusion Detection</span><span class="tag">UNSW-NB15</span><span class="tag">STIX</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="margin-top:24px;">
+      <div class="project-top">
+        <div>
+          <h3>CARE Cruise Line Booking System</h3>
+          <div class="project-sub">Principles of Database Systems (CS-GY 6083) — New York University</div>
+        </div>
+        <div class="project-year mono">Aug – Dec 2026</div>
+      </div>
+      <p>A full-stack cruise reservation system: a normalized MySQL schema with business logic in stored procedures
+      and triggers, served through a Flask web app with separate customer, employee, and admin experiences.</p>
+      <div class="pipeline">
+        <span class="stage">Logical &amp; relational model</span><span class="arrow">→</span>
+        <span class="stage">MySQL DDL</span><span class="arrow">→</span>
+        <span class="stage">Procedures &amp; triggers</span><span class="arrow">→</span>
+        <span class="stage">Flask app + REST API</span><span class="arrow">→</span>
+        <span class="stage">Security &amp; concurrency tests</span>
+      </div>
+      <ul>
+        <li>Designed a 13-table relational schema enforced by 34 CHECK constraints and seeded with 1,300+ rows, then extended it with users, audit-log, price-history, and password-reset tables plus targeted indexes.</li>
+        <li>Moved booking, cancellation, payment, package, registration, and login logic into 7 stored procedures, 3 functions, and 7 triggers, called from a Flask app with role-based access and a RESTful API.</li>
+        <li>Hardened the app with bcrypt hashing, account lockout, CSRF tokens, parameterized SQL, output escaping, and a least-privilege database account.</li>
+        <li>Prevented double-booking with ordered row locking and deadlock retry, verified by 51 end-to-end tests covering SQL injection, XSS, CSRF, authorization, and a 10-way booking race where exactly one booking wins.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">MySQL</span><span class="tag">SQL</span><span class="tag">Stored Procedures</span><span class="tag">Flask</span><span class="tag">REST API</span><span class="tag">Web Security</span><span class="tag">Team Project</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="margin-top:24px;">
+      <div class="project-top">
+        <div>
           <h3>SVG Scaling Laws</h3>
           <div class="project-sub">Machine Learning (CS-GY 6923) — New York University</div>
         </div>
